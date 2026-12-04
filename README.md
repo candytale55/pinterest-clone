@@ -1,10 +1,10 @@
 # RTC Project: Pinterest Async
 
+[¿Quieres leer este README en español?](./README.es.md)
+
 Second project for the **Full Stack Development Master’s program (2025–2026)**.
 
 A Pinterest-style photo gallery built with JavaScript and Vite. The app uses the Unsplash API to display recent photos, supports text search, and loads additional pages with infinite scrolling. The responsive layout preserves each image’s natural aspect ratio.
-
-[¿Quieres leer este README en español?](./README.es.md)
 
 ## Documentation
 
