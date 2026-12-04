@@ -1,86 +1,88 @@
-# RTC Proyecto: Pinterest Async
+# RTC Project: Pinterest Async
 
-Segundo proyecto del **Máster Desarrollador Full Stack (2025-2026)**.
+Second project for the **Full Stack Development Master’s program (2025–2026)**.
 
-Réplica de una galería tipo Pinterest desarrollada con JavaScript y Vite. La aplicación consulta la API de Unsplash para mostrar fotografías recientes, permite buscar por texto y añade nuevas páginas mediante scroll infinito. El diseño es responsive y las tarjetas conservan las proporciones variables de las imágenes.
+A Pinterest-style photo gallery built with JavaScript and Vite. The app uses the Unsplash API to display recent photos, supports text search, and loads additional pages with infinite scrolling. The responsive layout preserves each image’s natural aspect ratio.
 
-## Documentación
+[¿Quieres leer este README en español?](./README.es.md)
 
-- [Justificación de los requisitos](./docs/dev-notes/justificacion-requisitos.md): guía rápida para comprobar cómo se cumple cada criterio de evaluación.
-- [Notas de desarrollo](./docs/dev-notes/notas-desarrollo.md): arquitectura, flujo de datos y decisiones técnicas del proyecto.
+## Documentation
 
-## Capturas
+- [Requirements rationale](./docs/dev-notes/justificacion-requisitos.md) explains how the project meets each evaluation criterion.
+- [Development notes](./docs/dev-notes/notas-desarrollo.md) cover the architecture, data flow, and technical decisions.
 
-| Escritorio | Móvil |
+## Screenshots
+
+| Desktop | Mobile |
 | --- | --- |
-| ![Vista de escritorio](./docs/shots/scsh-01-wide.png) | ![Vista móvil](./docs/shots/scsh-02-narrow.png) |
+| ![Desktop view](./docs/shots/scsh-01-wide.png) | ![Mobile view](./docs/shots/scsh-02-narrow.png) |
 
-## Instalación y ejecución
+## Setup and Run
 
-### Requisitos previos
+### Prerequisites
 
-- Node.js y npm.
-- Una cuenta de desarrollador de Unsplash y una Access Key.
+- Node.js and npm.
+- An Unsplash developer account and an Access Key.
 
-### Pasos
+### Steps
 
-1. Clonar el repositorio y entrar en la carpeta:
+1. Clone the repository and enter its directory:
 
    ```bash
-   git clone <URL-del-repositorio>
+   git clone https://github.com/candytale55/pinterest-clone.git
    cd pinterest-clone
    ```
 
-2. Instalar las dependencias:
+2. Install dependencies:
 
    ```bash
    npm install
    ```
 
-3. Copiar `.env.example` como `.env` y añadir la clave de Unsplash:
+3. Copy `.env.example` to `.env` and add your Unsplash key:
 
    ```env
-   VITE_UNSPLASH_ACCESS_KEY=TU_ACCESS_KEY
+   VITE_UNSPLASH_ACCESS_KEY=YOUR_ACCESS_KEY
    ```
 
-4. Iniciar el servidor de desarrollo:
+4. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-5. Abrir en el navegador la dirección que muestre Vite, normalmente `http://localhost:5173`.
+5. Open the address printed by Vite, usually `http://localhost:5173`.
 
-La clave debe empezar por `VITE_` para que Vite pueda exponerla a la aplicación. El archivo `.env` no debe subirse al repositorio.
+The key must start with `VITE_` so Vite can expose it to the app. Do not commit the `.env` file.
 
-### Versión de producción
+### Production Build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-`build` genera la aplicación en `dist/` y `preview` permite revisar esa versión localmente.
+`build` outputs the app to `dist/`, and `preview` serves that production build locally.
 
-## Funcionalidades principales
+## Main Features
 
-- Carga inicial de fotografías recientes.
-- Búsqueda de imágenes por texto.
-- Scroll infinito con paginación.
-- Reinicio del contenido al pulsar el logo.
-- Limpieza automática del buscador después de cada búsqueda.
-- Tarjetas responsive con fotografía, autor, avatar, fecha, enlaces y datos de Unsplash.
-- Skeletons de carga y cancelación de peticiones obsoletas.
+- Loads recent photos on initial page load.
+- Searches for images by text.
+- Uses infinite scrolling with pagination.
+- Resets the gallery when the logo is clicked.
+- Automatically clears the search field after each search.
+- Responsive photo cards with the image, author, avatar, date, links, and Unsplash details.
+- Loading skeletons and cancellation of outdated requests.
 
 ## Tech Stack
 
-- HTML5 y CSS3.
-- JavaScript con módulos ES.
+- HTML5 and CSS3.
+- JavaScript with ES modules.
 - Vite 8.
-- API del DOM: componentes creados sin framework de interfaz.
+- DOM API with UI components built without a framework.
 - Unsplash API.
 
-## Estructura del proyecto
+## Project Structure
 
 ```text
 pinterest-clone/
@@ -108,7 +110,7 @@ pinterest-clone/
     └── utils/
 ```
 
-## Enlaces
+## Links
 
-- [Diseño propuesto en Figma](https://www.figma.com/design/gLRrcetLfS9KkG2o43qpfB/PROYECTO3?node-id=0-1&t=mq0pGZimhN0ytHEM-1)
-- [Documentación para desarrolladores de Unsplash](https://unsplash.com/developers)
+- [Proposed Figma design](https://www.figma.com/design/gLRrcetLfS9KkG2o43qpfB/PROYECTO3?node-id=0-1&t=mq0pGZimhN0ytHEM-1)
+- [Unsplash developer documentation](https://unsplash.com/developers)
