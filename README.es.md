@@ -1,5 +1,7 @@
 # RTC Proyecto: Pinterest Async
 
+[Read this README in English](./README.md)
+
 Segundo proyecto del **Máster Desarrollador Full Stack (2025-2026)**.
 
 Réplica de una galería tipo Pinterest desarrollada con JavaScript y Vite. La aplicación consulta la API de Unsplash para mostrar fotografías recientes, permite buscar por texto y añade nuevas páginas mediante scroll infinito. El diseño es responsive y las tarjetas conservan las proporciones variables de las imágenes.
@@ -19,7 +21,7 @@ Réplica de una galería tipo Pinterest desarrollada con JavaScript y Vite. La a
 
 ### Requisitos previos
 
-- Node.js y npm.
+- Node.js 20.19+ o 22.12+ (requisito de Vite 8) y npm.
 - Una cuenta de desarrollador de Unsplash y una Access Key.
 
 ### Pasos
@@ -27,14 +29,14 @@ Réplica de una galería tipo Pinterest desarrollada con JavaScript y Vite. La a
 1. Clonar el repositorio y entrar en la carpeta:
 
    ```bash
-   git clone <URL-del-repositorio>
+   git clone https://github.com/candytale55/pinterest-clone.git
    cd pinterest-clone
    ```
 
 2. Instalar las dependencias:
 
    ```bash
-   npm install
+   npm ci
    ```
 
 3. Copiar `.env.example` como `.env` y añadir la clave de Unsplash:
@@ -51,7 +53,7 @@ Réplica de una galería tipo Pinterest desarrollada con JavaScript y Vite. La a
 
 5. Abrir en el navegador la dirección que muestre Vite, normalmente `http://localhost:5173`.
 
-La clave debe empezar por `VITE_` para que Vite pueda exponerla a la aplicación. El archivo `.env` no debe subirse al repositorio.
+Vite expone `VITE_UNSPLASH_ACCESS_KEY` al navegador. Usa aquí la **Access Key** de Unsplash y mantén la **Secret Key** fuera del frontend. Mantén `.env` fuera del control de versiones.
 
 ### Versión de producción
 

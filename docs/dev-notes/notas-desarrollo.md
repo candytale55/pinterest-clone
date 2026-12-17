@@ -133,7 +133,7 @@ Para el scroll infinito, `app.js` coloca después de la galería un elemento inv
 
 ## Limitaciones actuales
 
-- Los errores de red, la falta de clave y las búsquedas sin resultados se registran en consola, pero no tienen un mensaje visual específico.
+- La galería distingue la falta de clave, las búsquedas sin resultados y los errores de petición. Si falla una página adicional, conserva las tarjetas ya cargadas y permite reintentar esa misma página.
 - El proyecto no incluye pruebas automatizadas.
 - `Gallery` expone `destroy()` para retirar el listener de `resize`, aunque la instancia actual permanece montada toda la sesión.
 

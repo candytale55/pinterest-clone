@@ -21,7 +21,7 @@ A Pinterest-style photo gallery built with JavaScript and Vite. The app uses the
 
 ### Prerequisites
 
-- Node.js and npm.
+- Node.js 20.19+ or 22.12+ (required by Vite 8) and npm.
 - An Unsplash developer account and an Access Key.
 
 ### Steps
@@ -36,7 +36,7 @@ A Pinterest-style photo gallery built with JavaScript and Vite. The app uses the
 2. Install dependencies:
 
    ```bash
-   npm install
+   npm ci
    ```
 
 3. Copy `.env.example` to `.env` and add your Unsplash key:
@@ -53,7 +53,7 @@ A Pinterest-style photo gallery built with JavaScript and Vite. The app uses the
 
 5. Open the address printed by Vite, usually `http://localhost:5173`.
 
-The key must start with `VITE_` so Vite can expose it to the app. Do not commit the `.env` file.
+Vite exposes `VITE_UNSPLASH_ACCESS_KEY` to the browser. Use your Unsplash **Access Key** here and keep your **Secret Key** out of the frontend. Keep `.env` out of version control.
 
 ### Production Build
 
