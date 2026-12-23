@@ -24,7 +24,3 @@ dist-ssr
 *.sln
 *.sw?
 
-project_context.txt
-dev_notes.md
-concat.py
-docs/assistant-chats
