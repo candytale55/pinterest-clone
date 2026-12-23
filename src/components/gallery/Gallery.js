@@ -47,12 +47,8 @@ export function createGallery() {
     }
     
 
-    // Tell assistive technology that the loading operation has completed.
-    // Prevents assistive technologies from announcing changes before updates are done.
-    element.setAttribute("aria-busy", "false");
-
     if (images.length === 0) {
-      console.log("No images to display");
+      element.setAttribute("aria-busy", "false");
       return;
     }
 
@@ -75,6 +71,7 @@ export function createGallery() {
 
     // Append all gallery items to the DOM at once for better performance.
     element.appendChild(fragment);
+    element.setAttribute("aria-busy", "false");
 
     // After all images are in the DOM, adjust their row spans.
     dynamicGridLayout.recalculateLayout();

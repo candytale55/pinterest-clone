@@ -17,7 +17,7 @@ export function getCurrentPage() {
  * @returns {number} The incremented page number.
  */
 export function incrementCurrentPage() {
-  // Infinite scrolling calls this before requesting each additional page.
+  // Infinite scrolling calls this after rendering each additional page.
   currentPage += 1;
   return currentPage;
 }

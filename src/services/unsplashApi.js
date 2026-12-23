@@ -23,7 +23,7 @@ export function isUnsplashConfigured() {
  * @param {string} query - Search text; an empty value requests latest photos.
  * @param {number} page - One-based result page.
  * @param {{signal?: AbortSignal}} options - Optional request cancellation signal.
- * @returns {Promise<Array>} Unsplash photo records, or an empty array on failure.
+ * @returns {Promise<Array>} Unsplash photo records.
  */
 export async function fetchImages(query = "", page = 1, { signal } = {}) {
   const normalizedQuery = query.trim(); // Note: "" == falsy 
@@ -48,38 +48,16 @@ export async function fetchImages(query = "", page = 1, { signal } = {}) {
 
   const url = `https://api.unsplash.com/${endpoint}?${params}`;
 
-  try {
-    
-    const response = await fetch(url, { signal });
-
-    // Check if the network request was successful, return an empty array if not.
-    if (!response.ok) {
-      console.error(`HTTP error! status: ${response.status}`);
-
-      // More specific error for 403 (Forbidden).
-      if (response.status === 403) {
-        console.error("Unsplash API Rate Limit Exceeded or Invalid Key. Please check your key and try again later.");
-      }
-
-      return [];
-    }
-
-    const data = await response.json(); // Parse the JSON response.
-
-    const imagesToReturn = normalizedQuery ? data.results : data;
-    console.log("Received API data:", imagesToReturn);
-    // For /search/photos, the actual images are in data.results.
-    // For /photos (general endpoint), the data is directly the array of images.
-
-    return imagesToReturn;
-  } catch (error) {
-    // app.js handles intentional cancellation. Rethrow it so cancellation is
-    // not mistaken for a successful response containing zero images.
-    if (error.name === "AbortError") {
-      throw error;
-    }
-
-    console.error("Error fetching images from Unsplash API:", error);
-    return []; // Return empty array on error.
+  const response = await fetch(url, { signal });
+  if (!response.ok) {
+    throw new Error(`Unsplash returned HTTP ${response.status}`);
   }
+
+  const data = await response.json();
+  const images = normalizedQuery ? data.results : data;
+  if (!Array.isArray(images)) {
+    throw new Error("Unsplash returned an invalid photo list");
+  }
+
+  return images;
 }

@@ -31,33 +31,46 @@ export function startApp() {
   loadMoreTrigger.classList.add("infinite-scroll-trigger");
   loadMoreTrigger.setAttribute("aria-hidden", "true");
 
-  galleryRoot.replaceChildren(gallery.element, loadMoreTrigger);
+  const status = document.createElement("p");
+  status.setAttribute("role", "status");
+
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.textContent = "Reintentar";
+  retry.hidden = true;
+  retry.addEventListener("click", () => void retryRequest?.());
+
+  galleryRoot.replaceChildren(gallery.element, status, retry, loadMoreTrigger);
 
   let activeQuery = ""; // Empty means the general "latest photos" feed.
-  let isLoading = true; // Prevents the observer from starting duplicate requests.
+  let retryRequest = null;
+  let isLoading = false; // Prevents the observer from starting duplicate requests.
   let hasMoreImages = true; // False after Unsplash returns an empty page.
   let requestVersion = 0; // Identifies responses from an older search.
   let activeRequestController = null; // Lets a new search cancel the current request.
 
   // Begin loading before the user reaches the end of the current gallery.
   const loadMoreObserver = new IntersectionObserver((entries) => {
-    if (entries.some((entry) => entry.isIntersecting)) {
+    if (!retryRequest && entries.some((entry) => entry.isIntersecting)) {
       void loadNextPage();
     }
   }, {
     rootMargin: "600px 0px"
   });
 
-  loadMoreObserver.observe(loadMoreTrigger);
+  void loadFirstPage("");
 
-  // Call fetchImages on page load to display initial set of images.
-  document.addEventListener("DOMContentLoaded", async () => {
-    if (isUnsplashConfigured()) { // Only fetch if there's an API Key present.
-      await loadFirstPage("");
-    } else {
-      console.error("Cannot fetch images: Unsplash API Key is missing");
-    }
-  });
+  function clearFeedback() {
+    status.textContent = "";
+    retry.hidden = true;
+    retryRequest = null;
+  }
+
+  function showError(message, action) {
+    status.textContent = message;
+    retryRequest = action;
+    retry.hidden = false;
+  }
 
   /**
    * Starts a new search or restores the latest-photo feed for an empty query.
@@ -65,29 +78,11 @@ export function startApp() {
    * @returns {Promise<void>}
    */
   async function handleSearch(query) {
-    if (isUnsplashConfigured()) {
-      if (query) { // Only search if the query is not empty.
-        console.log(`Performing search for: ${query}`);
-        await loadFirstPage(query);
-        return;
-      }
-
-      console.log("Search is empty, fetching latest photos");
-      await loadFirstPage("");
-    } else {
-      console.log("Cannot perform search: Unsplash Access Key is missing.");
-    }
+    await loadFirstPage(query);
   }
 
   /** Restores the initial latest-photo feed when the app logo is selected. */
   async function handleReset() {
-    console.log("Logo clicked. Resetting to initial state (latest photos)");
-
-    if (!isUnsplashConfigured()) {
-      console.error("Cannot reset to initial state: Unsplash Access Key is missing.");
-      return;
-    }
-
     await loadFirstPage("");
   }
 
@@ -100,8 +95,13 @@ export function startApp() {
     // A new search/reset always starts a fresh result set at page one.
     activeQuery = query;
     resetCurrentPage();
-    hasMoreImages = true;
-    loadMoreObserver.observe(loadMoreTrigger);
+    hasMoreImages = false;
+    loadMoreObserver.unobserve(loadMoreTrigger);
+    clearFeedback();
+    if (!isUnsplashConfigured()) {
+      status.textContent = "Falta configurar la clave de acceso de Unsplash.";
+      return;
+    }
     requestVersion += 1;
 
     const version = requestVersion;
@@ -127,10 +127,16 @@ export function startApp() {
 
       gallery.renderImages(images);
       hasMoreImages = images.length > 0;
+      if (hasMoreImages) {
+        loadMoreObserver.observe(loadMoreTrigger);
+      } else {
+        status.textContent = "No se encontraron fotos.";
+      }
     } catch (error) {
-      // AbortError is expected when another search supersedes this one.
-      if (error.name !== "AbortError") {
+      if (version === requestVersion && error.name !== "AbortError") {
         console.error("Unable to load the first page of images:", error);
+        gallery.renderImages([]);
+        showError("No se pudieron cargar las fotos.", () => loadFirstPage(query));
       }
     } finally {
       // An older request must not unlock the loading guard of a newer request.
@@ -153,7 +159,9 @@ export function startApp() {
 
     isLoading = true;
     const version = requestVersion;
-    const nextPage = incrementCurrentPage();
+    const nextPage = getCurrentPage() + 1;
+    loadMoreObserver.unobserve(loadMoreTrigger);
+    clearFeedback();
     const controller = new AbortController();
     activeRequestController = controller;
 
@@ -173,10 +181,13 @@ export function startApp() {
       } else {
         // Pagination appends; a first-page search replaces the gallery instead.
         gallery.renderImages(images, { append: true });
+        incrementCurrentPage();
+        loadMoreObserver.observe(loadMoreTrigger);
       }
     } catch (error) {
-      if (error.name !== "AbortError") {
+      if (version === requestVersion && error.name !== "AbortError") {
         console.error("Unable to load more images:", error);
+        showError("No se pudieron cargar más fotos.", loadNextPage);
       }
     } finally {
       if (version === requestVersion) {
