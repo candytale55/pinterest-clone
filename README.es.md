@@ -55,6 +55,10 @@ Réplica de una galería tipo Pinterest desarrollada con JavaScript y Vite. La a
 
 Vite expone `VITE_UNSPLASH_ACCESS_KEY` al navegador. Usa aquí la **Access Key** de Unsplash y mantén la **Secret Key** fuera del frontend. Mantén `.env` fuera del control de versiones.
 
+### Exposición de la clave de Unsplash
+
+La cabecera `Authorization` evita incluir la Access Key en la URL de la petición. La clave sigue siendo visible en el JavaScript compilado y en las herramientas de red del navegador. Si alguien la reutiliza, puede consumir la cuota de la aplicación. Para una demo pública con una clave compartida, guarda la clave en un backend o una función serverless que consulte Unsplash y aplique límites de peticiones.
+
 ### Versión de producción
 
 ```bash

@@ -55,6 +55,10 @@ A Pinterest-style photo gallery built with JavaScript and Vite. The app uses the
 
 Vite exposes `VITE_UNSPLASH_ACCESS_KEY` to the browser. Use your Unsplash **Access Key** here and keep your **Secret Key** out of the frontend. Keep `.env` out of version control.
 
+### Unsplash key exposure
+
+The `Authorization` header keeps the Access Key out of the request URL. The key is still visible in the built JavaScript and in the browser's network tools. Anyone who reuses it can consume the application's quota. For a public demo with a shared key, keep the key in a backend or serverless function that calls Unsplash and rate-limits requests.
+
 ### Production Build
 
 ```bash
