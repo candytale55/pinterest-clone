@@ -134,7 +134,7 @@ export function startApp() {
       }
     } catch (error) {
       if (version === requestVersion && error.name !== "AbortError") {
-        console.error("Unable to load the first page of images:", error);
+        console.error("Unable to load the first page of images.");
         gallery.renderImages([]);
         showError("No se pudieron cargar las fotos.", () => loadFirstPage(query));
       }
@@ -186,7 +186,7 @@ export function startApp() {
       }
     } catch (error) {
       if (version === requestVersion && error.name !== "AbortError") {
-        console.error("Unable to load more images:", error);
+        console.error("Unable to load more images.");
         showError("No se pudieron cargar más fotos.", loadNextPage);
       }
     } finally {

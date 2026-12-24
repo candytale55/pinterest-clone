@@ -29,7 +29,6 @@ export async function fetchImages(query = "", page = 1, { signal } = {}) {
   const normalizedQuery = query.trim(); // Note: "" == falsy 
   /* Prepares the query parameters for the URL */
   const params = new URLSearchParams({
-    client_id: UNSPLASH_ACCESS_KEY,
     page: String(page),
     per_page: String(imagesPerPage),
   });
@@ -48,7 +47,12 @@ export async function fetchImages(query = "", page = 1, { signal } = {}) {
 
   const url = `https://api.unsplash.com/${endpoint}?${params}`;
 
-  const response = await fetch(url, { signal });
+  const response = await fetch(url, {
+    signal,
+    headers: {
+      Authorization: `Client-ID ${UNSPLASH_ACCESS_KEY}`,
+    },
+  });
   if (!response.ok) {
     throw new Error(`Unsplash returned HTTP ${response.status}`);
   }
